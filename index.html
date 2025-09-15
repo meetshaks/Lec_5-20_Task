@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Loops Test - 20 Coding Questions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --light-bg: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-muted: #718096;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.2s;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+        }
+        
+        .filters {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .filter-btn {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        .task-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--accent-color);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .task-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .task-number {
+            background-color: var(--accent-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .task-badge {
+            background-color: #ebf4ff;
+            color: var(--accent-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .task-badge.for-loop {
+            background-color: #e6fffa;
+            color: #319795;
+        }
+        
+        .task-badge.while-loop {
+            background-color: #fef5e7;
+            color: #d69e2e;
+        }
+        
+        .task-badge.nested-loop {
+            background-color: #e9d8fd;
+            color: #805ad5;
+        }
+        
+        .task-description {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .btn-solution {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-solution:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+        
+        .btn-close:hover {
+            opacity: 1;
+        }
+        
+        .modal-body {
+            padding: 0;
+        }
+        
+        .code-container {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .solution-explanation {
+            background-color: var(--light-bg);
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .solution-explanation h4 {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .container {
+            max-width: 900px;
+            padding-top: 30px;
+        }
+        
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .navbar {
+            background-color: #2d3748;
+        }
+        
+        .dark-mode .filters {
+            background-color: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        .dark-mode .filter-btn {
+            background-color: #4a5568;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .filter-btn:hover,
+        .dark-mode .filter-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .dark-mode .task-card {
+            background-color: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        .dark-mode .solution-explanation {
+            background-color: #2d3748;
+            border-top-color: #4a5568;
+        }
+        
+        .password-modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .password-modal-content {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .dark-mode .password-modal-content {
+            background-color: #2d3748;
+        }
+        
+        .password-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .password-modal-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .password-modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        
+        .password-modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .password-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .task-card {
+                padding: 20px;
+            }
+            
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code me-2"></i> Python Loops Test
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="darkModeToggle"><i class="fas fa-moon me-1"></i> Dark Mode</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Filters Section -->
+        <div class="filters">
+            <h5 class="mb-3">Filter by Loop Type:</h5>
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Challenges</button>
+                <button class="filter-btn" data-filter="for-loop">For Loops</button>
+                <button class="filter-btn" data-filter="while-loop">While Loops</button>
+                <button class="filter-btn" data-filter="nested-loop">Nested Loops</button>
+            </div>
+        </div>
+        
+        <!-- Tasks List -->
+        <div class="row" id="tasksList">
+            <!-- Task 1 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">1</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that prints all even numbers from 1 to 20 using a for loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="1">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 2 -->
+            <div class="col-12 task-item" data-type="while-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">2</div>
+                        <div class="task-badge while-loop">While Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Create a while loop that counts down from 10 to 1 and prints each number.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="2">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 3 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">3</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that calculates the sum of all numbers from 1 to 50 using a for loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="3">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 4 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">4</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Use a for loop to iterate through the string "Python" and print each character on a separate line.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="4">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 5 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">5</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that prints the multiplication table of 6 (from 6×1 to 6×10) using a for loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="5">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 6 -->
+            <div class="col-12 task-item" data-type="while-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">6</div>
+                        <div class="task-badge while-loop">While Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Create a program that prints all odd numbers between 15 and 35 using a while loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="6">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 7 -->
+            <div class="col-12 task-item" data-type="nested-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">7</div>
+                        <div class="task-badge nested-loop">Nested Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a nested for loop to print the following pattern:<br>
+                        *<br>
+                        **<br>
+                        ***<br>
+                        ****<br>
+                        *****
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="7">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 8 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">8</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Use a for loop with range() to print numbers from 5 to 25 in steps of 3.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="8">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 9 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">9</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that finds and prints all numbers divisible by 7 between 1 and 100 using a for loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="9">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 10 -->
+            <div class="col-12 task-item" data-type="while-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">10</div>
+                        <div class="task-badge while-loop">While Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Create a while loop that keeps asking the user to enter a number until they enter 0, then print the sum of all entered numbers (excluding 0).
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="10">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 11 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">11</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program using a for loop that prints numbers from 1 to 20, but skips numbers divisible by 4 using the continue statement.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="11">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 12 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">12</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Use a for loop to count how many vowels (a, e, i, o, u) are in the string "Programming is fun".
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="12">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 13 -->
+            <div class="col-12 task-item" data-type="while-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">13</div>
+                        <div class="task-badge while-loop">While Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that uses a while loop to find the first number greater than 100 that is divisible by both 7 and 9.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="13">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 14 -->
+            <div class="col-12 task-item" data-type="nested-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">14</div>
+                        <div class="task-badge nested-loop">Nested Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Create a nested for loop that prints a 4×4 grid of numbers where each cell contains the product of its row and column indices (starting from 1).
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="14">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 15 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">15</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that uses a for loop to reverse the string "Hello World" and print the result.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="15">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 16 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">16</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Use a for loop with break statement to find and print the first number in the range 50-100 that is divisible by both 6 and 8.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="16">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 17 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">17</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a program that prints the factorial of 8 using a for loop.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="17">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 18 -->
+            <div class="col-12 task-item" data-type="while-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">18</div>
+                        <div class="task-badge while-loop">While Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Create a while loop that generates and prints the first 10 terms of the Fibonacci sequence (0, 1, 1, 2, 3, 5, 8, ...).
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="18">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 19 -->
+            <div class="col-12 task-item" data-type="nested-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">19</div>
+                        <div class="task-badge nested-loop">Nested Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Write a nested for loop to print the following number pattern:<br>
+                        1<br>
+                        12<br>
+                        123<br>
+                        1234<br>
+                        12345
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="19">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task 20 -->
+            <div class="col-12 task-item" data-type="for-loop">
+                <div class="task-card">
+                    <div class="task-header">
+                        <div class="task-number">20</div>
+                        <div class="task-badge for-loop">For Loop</div>
+                    </div>
+                    <div class="task-description">
+                        Use a for loop to create a program that counts the frequency of each digit (0-9) in the number 1234567890123456789.
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn btn-solution" data-question="20">
+                            <i class="fas fa-lightbulb me-1"></i> Show Solution
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-modal-content">
+            <div class="password-modal-header">
+                <h3 class="password-modal-title">Enter Password</h3>
+                <button class="password-modal-close" id="closePasswordModal">&times;</button>
+            </div>
+            <div class="password-modal-body">
+                <p>Please enter the password to view the solution:</p>
+                <input type="password" class="form-control" id="passwordInput" placeholder="Enter password">
+                <div class="invalid-feedback" id="passwordError">
+                    Incorrect password. Please try again.
+                </div>
+            </div>
+            <div class="password-modal-footer">
+                <button class="btn btn-secondary" id="cancelPassword">Cancel</button>
+                <button class="btn btn-primary" id="submitPassword">Submit</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Solution Modal -->
+    <div class="modal fade" id="solutionModal" tabindex="-1" aria-labelledby="solutionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="solutionModalLabel">Solution</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="code-container">
+                        <pre><code id="solutionCode"></code></pre>
+                    </div>
+                    <div class="solution-explanation" id="solutionExplanation">
+                        <h4>Explanation</h4>
+                        <p id="explanationText"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="copyButton">
+                        <i class="fas fa-copy me-1"></i> Copy Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password protection
+        const correctPassword = "4994";
+        let currentQuestion = null;
+        
+        // Solutions for each question with explanations
+        const solutions = {
+            1: {
+                code: `# Solution for Question 1
+for num in range(1, 21):
+    if num % 2 == 0:
+        print(num)`,
+                explanation: "This code uses a for loop to iterate through numbers 1 to 20. The modulus operator (%) checks if a number is even (divisible by 2). If the condition is true, the number is printed."
+            },
+            
+            2: {
+                code: `# Solution for Question 2
+count = 10
+while count >= 1:
+    print(count)
+    count -= 1`,
+                explanation: "This code initializes a counter variable at 10. The while loop continues as long as the counter is greater than or equal to 1. In each iteration, it prints the current count and then decrements it by 1."
+            },
+            
+            3: {
+                code: `# Solution for Question 3
+total = 0
+for num in range(1, 51):
+    total += num
+print("Sum:", total)`,
+                explanation: "This code initializes a total variable at 0. The for loop iterates through numbers 1 to 50, adding each number to the total. After the loop completes, it prints the final sum."
+            },
+            
+            4: {
+                code: `# Solution for Question 4
+for char in "Python":
+    print(char)`,
+                explanation: "This code iterates through each character in the string 'Python'. In each iteration, it prints the current character on a separate line."
+            },
+            
+            5: {
+                code: `# Solution for Question 5
+for i in range(1, 11):
+    print(f"6 × {i} = {6 * i}")`,
+                explanation: "This code uses a for loop to iterate from 1 to 10. In each iteration, it prints the multiplication of 6 with the current number using an f-string for formatted output."
+            },
+            
+            6: {
+                code: `# Solution for Question 6
+num = 15
+while num <= 35:
+    if num % 2 != 0:
+        print(num)
+    num += 1`,
+                explanation: "This code initializes a variable at 15. The while loop continues as long as the number is less than or equal to 35. It checks if the number is odd (not divisible by 2) and prints it if true. The number is incremented by 1 in each iteration."
+            },
+            
+            7: {
+                code: `# Solution for Question 7
+for i in range(1, 6):
+    for j in range(i):
+        print("*", end="")
+    print()`,
+                explanation: "This code uses nested loops. The outer loop runs from 1 to 5, controlling the number of lines. The inner loop prints asterisks equal to the current line number. The 'end=\"\"' parameter keeps the asterisks on the same line, and 'print()' moves to the next line after each inner loop completes."
+            },
+            
+            8: {
+                code: `# Solution for Question 8
+for num in range(5, 26, 3):
+    print(num)`,
+                explanation: "This code uses the range() function with three parameters: start (5), stop (26), and step (3). It prints numbers starting at 5, incrementing by 3 each time, until it reaches or exceeds 26."
+            },
+            
+            9: {
+                code: `# Solution for Question 9
+for num in range(1, 101):
+    if num % 7 == 0:
+        print(num)`,
+                explanation: "This code iterates through numbers 1 to 100. It uses the modulus operator to check if a number is divisible by 7. If true, the number is printed."
+            },
+            
+            10: {
+                code: `# Solution for Question 10
+total = 0
+while True:
+    num = int(input("Enter a number (0 to stop): "))
+    if num == 0:
+        break
+    total += num
+print("Sum of entered numbers:", total)`,
+                explanation: "This code initializes a total variable at 0. It enters an infinite while loop that prompts the user for a number. If the number is 0, the loop breaks. Otherwise, the number is added to the total. After the loop, it prints the sum of all entered numbers."
+            },
+            
+            11: {
+                code: `# Solution for Question 11
+for num in range(1, 21):
+    if num % 4 == 0:
+        continue
+    print(num)`,
+                explanation: "This code iterates through numbers 1 to 20. It checks if a number is divisible by 4. If true, the 'continue' statement skips the rest of the loop body and moves to the next iteration. Otherwise, the number is printed."
+            },
+            
+            12: {
+                code: `# Solution for Question 12
+text = "Programming is fun"
+vowels = "aeiou"
+count = 0
+for char in text.lower():
+    if char in vowels:
+        count += 1
+print("Number of vowels:", count)`,
+                explanation: "This code defines a text string and a string of vowels. It initializes a count variable at 0. It iterates through each character in the lowercase version of the text. If a character is found in the vowels string, the count is incremented. Finally, it prints the total count of vowels."
+            },
+            
+            13: {
+                code: `# Solution for Question 13
+num = 101
+while True:
+    if num % 7 == 0 and num % 9 == 0:
+        print("First number > 100 divisible by 7 and 9:", num)
+        break
+    num += 1`,
+                explanation: "This code initializes a variable at 101. It enters an infinite while loop that checks if the current number is divisible by both 7 and 9. If true, it prints the number and breaks the loop. Otherwise, it increments the number and continues checking."
+            },
+            
+            14: {
+                code: `# Solution for Question 14
+for i in range(1, 5):
+    for j in range(1, 5):
+        print(i * j, end="\\t")
+    print()`,
+                explanation: "This code uses nested loops to create a 4×4 grid. The outer loop controls the rows (1 to 4), and the inner loop controls the columns (1 to 4). It prints the product of the current row and column numbers, followed by a tab character. After each inner loop completes, it prints a newline to move to the next row."
+            },
+            
+            15: {
+                code: `# Solution for Question 15
+text = "Hello World"
+reversed_text = ""
+for char in text:
+    reversed_text = char + reversed_text
+print("Reversed string:", reversed_text)`,
+                explanation: "This code initializes an empty string for the reversed text. It iterates through each character in the original string, prepending each character to the reversed_text string. This effectively reverses the string. Finally, it prints the reversed string."
+            },
+            
+            16: {
+                code: `# Solution for Question 16
+for num in range(50, 101):
+    if num % 6 == 0 and num % 8 == 0:
+        print("First number divisible by both 6 and 8:", num)
+        break`,
+                explanation: "This code iterates through numbers 50 to 100. It checks if a number is divisible by both 6 and 8. When it finds the first number that meets this condition, it prints the number and breaks the loop, ensuring only the first matching number is displayed."
+            },
+            
+            17: {
+                code: `# Solution for Question 17
+factorial = 1
+for i in range(1, 9):
+    factorial *= i
+print("Factorial of 8:", factorial)`,
+                explanation: "This code initializes a factorial variable at 1. It iterates from 1 to 8, multiplying the factorial by each number in the range. After the loop completes, it prints the factorial of 8."
+            },
+            
+            18: {
+                code: `# Solution for Question 18
+a, b = 0, 1
+count = 0
+while count < 10:
+    print(a, end=" ")
+    a, b = b, a + b
+    count += 1`,
+                explanation: "This code initializes the first two Fibonacci numbers (0 and 1) and a counter. The while loop runs 10 times. In each iteration, it prints the current Fibonacci number, then updates the variables to the next pair in the sequence. The counter ensures only 10 terms are printed."
+            },
+            
+            19: {
+                code: `# Solution for Question 19
+for i in range(1, 6):
+    for j in range(1, i + 1):
+        print(j, end="")
+    print()`,
+                explanation: "This code uses nested loops to print a number pattern. The outer loop runs from 1 to 5, controlling the number of lines. The inner loop prints numbers from 1 up to the current line number. After each inner loop completes, it prints a newline to move to the next line."
+            },
+            
+            20: {
+                code: `# Solution for Question 20
+number = "1234567890123456789"
+digit_count = {str(digit): 0 for digit in range(10)}
+for digit in number:
+    digit_count[digit] += 1
+for digit, count in digit_count.items():
+    print(f"Digit {digit}: {count} times")`,
+                explanation: "This code defines a number as a string and initializes a dictionary to count each digit (0-9). It iterates through each digit in the number string, incrementing the corresponding count in the dictionary. Finally, it prints the frequency of each digit."
+            }
+        };
+        
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle solution button clicks
+            const solutionButtons = document.querySelectorAll('.btn-solution');
+            const solutionModal = document.getElementById('solutionModal');
+            const solutionCode = document.getElementById('solutionCode');
+            const explanationText = document.getElementById('explanationText');
+            const copyButton = document.getElementById('copyButton');
+            const passwordModal = document.getElementById('passwordModal');
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            
+            solutionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    currentQuestion = this.getAttribute('data-question');
+                    passwordModal.style.display = 'flex';
+                    passwordInput.value = '';
+                    passwordInput.classList.remove('is-invalid');
+                    passwordError.style.display = 'none';
+                    passwordInput.focus();
+                });
+            });
+            
+            // Handle password modal events
+            document.getElementById('submitPassword').addEventListener('click', function() {
+                const password = passwordInput.value;
+                if (password === correctPassword) {
+                    passwordModal.style.display = 'none';
+                    showSolution(currentQuestion);
+                } else {
+                    passwordInput.classList.add('is-invalid');
+                    passwordError.style.display = 'block';
+                    passwordInput.focus();
+                }
+            });
+            
+            document.getElementById('cancelPassword').addEventListener('click', function() {
+                passwordModal.style.display = 'none';
+                currentQuestion = null;
+            });
+            
+            document.getElementById('closePasswordModal').addEventListener('click', function() {
+                passwordModal.style.display = 'none';
+                currentQuestion = null;
+            });
+            
+            // Handle Enter key in password input
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('submitPassword').click();
+                }
+            });
+            
+            // Function to show solution
+            function showSolution(questionNumber) {
+                const solution = solutions[questionNumber];
+                solutionCode.textContent = solution.code;
+                explanationText.textContent = solution.explanation;
+                
+                // Update modal title
+                document.getElementById('solutionModalLabel').textContent = `Solution for Question ${questionNumber}`;
+                
+                // Show solution modal
+                const modal = new bootstrap.Modal(document.getElementById('solutionModal'));
+                modal.show();
+            }
+            
+            // Copy code functionality
+            copyButton.addEventListener('click', function() {
+                const codeText = solutionCode.textContent;
+                navigator.clipboard.writeText(codeText).then(() => {
+                    // Change button text temporarily
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check me-1"></i> Copied!';
+                    this.classList.remove('btn-primary');
+                    this.classList.add('btn-success');
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        this.innerHTML = originalHTML;
+                        this.classList.remove('btn-success');
+                        this.classList.add('btn-primary');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+            
+            // Handle filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    const taskItems = document.querySelectorAll('.task-item');
+                    
+                    taskItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-type') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Handle dark mode toggle
+            document.getElementById('darkModeToggle').addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                // Update icon
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    this.innerHTML = '<i class="fas fa-sun me-1"></i> Light Mode';
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    this.innerHTML = '<i class="fas fa-moon me-1"></i> Dark Mode';
+                }
+                
+                // Save preference
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+            });
+            
+            // Check for saved dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun me-1"></i> Light Mode';
+            }
+        });
+
+
+
+ // Disable right click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+        document.addEventListener('keydown', function(e) {
+            if (
+                e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+                (e.ctrlKey && e.shiftKey && e.key === 'J') || 
+                (e.ctrlKey && e.key === 'U')
+            ) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+
+    </script>
+</body>
+</html>
